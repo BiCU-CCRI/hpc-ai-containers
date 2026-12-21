@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Slurm queues for the Claude Code container",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "queues"
+  ],
+  "properties": {
+    "max_active": {
+      "description": "Maximum pending plus running jobs submitted through the spool (also caps concurrent tasks per array job).",
+      "type": "integer",
+      "minimum": 1,
+      "default": 10
+    },
+    "max_array_tasks": {
+      "description": "Maximum total tasks allowed in a single --array job submission.",
+      "type": "integer",
+      "minimum": 1,
+      "default": 100
+    },
+    "max_in_gb": {
+      "description": "Warn and reject new requests while the container-writable spool in/ holds more than this many GB.",
+      "type": "integer",
+      "minimum": 1,
+      "default": 1
+    },
+    "gpu_podman_args": {
+      "description": "Extra podman arguments added to jobs that run in a gpu queue (no whitespace in an argument).",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\S+$"
+      },
+      "default": []
+    },
+    "gpu_gres": {
+      "description": "Informational catalog of available --gres=gpu:... profiles for Claude (read from /mnt/spool/queues.json).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "gres",
+          "description",
+          "memory"
+        ],
+        "properties": {
+          "gres": {
+            "type": "string",
+            "pattern": "^gpu(:[A-Za-z][A-Za-z0-9_]*)?(:[1-9][0-9]*)?$"
+          },
+          "profile": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "memory": {
+            "type": "string"
+          },
+          "hardware_units": {
+            "type": "string"
+          }
+        }
+      },
+      "default": []
+    },
+    "queues": {
+      "description": "Checked in order; a job gets the first queue with a matching gpu flag whose max_time covers its --time.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "partition",
+          "qos",
+          "max_time",
+          "gpu"
+        ],
+        "properties": {
+          "partition": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "qos": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "max_time": {
+            "description": "Slurm time format: M, M:S, H:M:S, D-H, D-H:M or D-H:M:S.",
+            "type": "string"
+          },
+          "gpu": {
+            "description": "true: queue for jobs that request --gres=gpu; false: all other jobs.",
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

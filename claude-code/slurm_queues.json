@@ -1,0 +1,91 @@
+{
+  "max_active": 10,
+  "max_array_tasks": 100,
+  "max_in_gb": 1,
+  "gpu_podman_args": [
+    "--mount",
+    "type=bind,src=/cm/local/apps/cuda-driver/libs/current/bin,dst=/opt/nvidia/bin,readonly",
+    "--mount",
+    "type=bind,src=/cm/local/apps/cuda-driver/libs/current/bin/nvidia-smi,dst=/usr/local/bin/nvidia-smi,readonly",
+    "--mount",
+    "type=bind,src=/cm/local/apps/cuda-driver/libs/current/lib64,dst=/opt/nvidia/lib64,readonly",
+    "--env",
+    "LD_LIBRARY_PATH=/opt/nvidia/lib64"
+  ],
+  "gpu_gres": [
+    {
+      "gres": "gpu:l4_gpu:1",
+      "profile": "l4",
+      "description": "1/1 NVIDIA L4",
+      "memory": "24G",
+      "hardware_units": "4 NVDECs / 4 JPEG"
+    },
+    {
+      "gres": "gpu:h100pcie:1",
+      "profile": "h100pcie",
+      "description": "1 NVIDIA H100 PCIe",
+      "memory": "94G",
+      "hardware_units": "7 NVDECs / 7 JPEG / 1 OFA"
+    },
+    {
+      "gres": "gpu:h100hgx:1",
+      "profile": "h100hgx:1",
+      "description": "1 NVIDIA H100 HGX",
+      "memory": "80G",
+      "hardware_units": "7 NVDECs / 7 JPEG / 1 OFA"
+    },
+    {
+      "gres": "gpu:h100hgx:2",
+      "profile": "h100hgx:2",
+      "description": "2 NVIDIA H100 HGX",
+      "memory": "160G",
+      "hardware_units": "14 NVDECs / 14 JPEG / 2 OFA"
+    },
+    {
+      "gres": "gpu:h100hgx:3",
+      "profile": "h100hgx:3",
+      "description": "3 NVIDIA H100 HGX",
+      "memory": "240G",
+      "hardware_units": "21 NVDECs / 21 JPEG / 3 OFA"
+    },
+    {
+      "gres": "gpu:h100hgx:4",
+      "profile": "h100hgx:4",
+      "description": "4 NVIDIA H100 HGX",
+      "memory": "320G",
+      "hardware_units": "28 NVDECs / 28 JPEG / 4 OFA"
+    }
+  ],
+  "queues": [
+    {
+      "partition": "tinyq",
+      "qos": "tinyq",
+      "max_time": "2:00:00",
+      "gpu": false
+    },
+    {
+      "partition": "shortq",
+      "qos": "shortq",
+      "max_time": "12:00:00",
+      "gpu": false
+    },
+    {
+      "partition": "mediumq",
+      "qos": "mediumq",
+      "max_time": "2-00:00:00",
+      "gpu": false
+    },
+    {
+      "partition": "longq",
+      "qos": "longq",
+      "max_time": "30-00:00:00",
+      "gpu": false
+    },
+    {
+      "partition": "gpu",
+      "qos": "gpu",
+      "max_time": "3-00:00:00",
+      "gpu": true
+    }
+  ]
+}
