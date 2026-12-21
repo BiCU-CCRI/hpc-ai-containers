@@ -4,12 +4,7 @@ Container definitions and launchers for running AI coding agents (Claude Code, e
 
 ## Overview
 
-Each tool in this repository is packaged as a rootless container (Podman) with a host-side launcher designed for shared HPC environments:
-
-- **Explicit filesystem isolation:** You choose which directories the agent can access and whether each is mounted read-write (`rw`) or read-only (`ro`), enforcing boundaries at the container layer rather than relying on agent-level permissions.
-- **Rootless & unprivileged:** Containers run without root privileges, with read-only root filesystems and dropped Linux capabilities.
-- **User-space project environments:** Dependencies stay inside project directories so agents can install tools reproducibly without touching system paths.
-- **HPC-ready workflows:** Designed for interactive Slurm sessions, with optional sandboxed Slurm batch job submission where supported.
+Each tool in this repository is packaged as a container with a host-side launcher designed for shared HPC environments.
 
 ## Available containers
 
