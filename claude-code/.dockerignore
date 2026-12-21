@@ -1,0 +1,6 @@
+# Send only what the Dockerfile needs. Saved image archives (*.tar) and build
+# logs live in this directory and would otherwise be uploaded as build context.
+*
+!claude_code_cli.Dockerfile
+!claude_code_cli_entrypoint.sh
+!claude_code_env.py

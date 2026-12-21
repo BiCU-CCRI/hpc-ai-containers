@@ -1,0 +1,12 @@
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+.conda/
+.venv/
+.sandbox/
+.cache/
+__pycache__/
+claude_code_cli-*.tar
+claude_code_cli-*.log
+envs/
+*log

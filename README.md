@@ -1,21 +1,31 @@
-# BiCU_repo_template
+# hpc-ai-containers
 
-BiCU repository template
+Container definitions and launchers for running AI coding agents (Claude Code, etc.) safely on Slurm-based HPC clusters.
 
-## Rulesets setup - delete when done
+## Overview
 
-GitHub does not copy template directory rulesets automatically. To apply template directory rulesets:
+Each tool in this repository is packaged as a rootless container (Podman) with a host-side launcher designed for shared HPC environments:
 
-1. Locally download JSON files from `.github/rulesets/*.json`
-2. Go to _Repository_ -> _Settings_ -> _Rules_ -> _Rulesets_ -> _New ruleset_ (arrow down) -> _Import a ruleset_
-3. Import each ruleset with the following steps\
-    3.1. Select the associated downloaded ruleset JSON file and click _Open_\
-    3.2. Click _Create_ at the very bottom and save changes
-4. When you're done importing all rulesets, you may delete this section in the README as well as the associated directories `.github/rulesets`, and `.github` (if empty).
+- **Explicit filesystem isolation:** You choose which directories the agent can access and whether each is mounted read-write (`rw`) or read-only (`ro`), enforcing boundaries at the container layer rather than relying on agent-level permissions.
+- **Rootless & unprivileged:** Containers run without root privileges, with read-only root filesystems and dropped Linux capabilities.
+- **User-space project environments:** Dependencies stay inside project directories so agents can install tools reproducibly without touching system paths.
+- **HPC-ready workflows:** Designed for interactive Slurm sessions, with optional sandboxed Slurm batch job submission where supported.
 
-To check the rulesets JSON files are up-to-date, go to the template repository:
+## Available containers
 
-1. Go to the **original template repository**
-2. Go to _Repository_ -> _Settings_ -> _Rules_ -> _Rulesets_
-3. Click the three dots `...` on the right and Export ruleset
-4. Compare the JSON files
+| Tool | Directory | Description |
+| --- | --- | --- |
+| Claude Code CLI | [`claude-code/`](./claude-code/README.md) | Rootless Podman image and launcher for Claude Code CLI with `uv`, `pixi`, Miniforge (`conda`/`mamba`), and optional Slurm spool job submission. |
+
+## Getting started
+
+Each subdirectory is self-contained with its own containerfile, build/launch scripts, versioning, and docs. See the tool's `README.md` (starting with [`claude-code/README.md`](./claude-code/README.md)) for build and usage instructions.
+
+### General prerequisites
+
+- A Linux HPC cluster with **Slurm** and rootless **Podman**
+- Credentials/access for the AI coding agent you plan to run
+
+## Adding a new tool
+
+Keep each containerized agent in its own top-level directory (with its own `README.md`, build/launch scripts, and `VERSION`/`CHANGELOG.md`) so tools can be built, documented, and versioned independently.
