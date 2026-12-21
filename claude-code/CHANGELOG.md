@@ -60,8 +60,5 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 - Bundled `uv`, `pixi`, and Miniforge (`conda`/`mamba`) for user-space per-project tool installs under `<workdir>/.sandbox/`, plus lockfile environment restoration (`-R`).
 - Persistent login storage via `CLAUDE_STATE_DIR` (`~/.claude-code-container`), per-job node-local `/tmp` bind mount, `SLURM_JOBID` handling, and optional `GH_TOKEN` forwarding for private GitHub repositories.
 
-<!-- Add comparison links below once git tags are published (update base URL when split into its own repo):
-[unreleased]: https://github.com/BiCU-CCRI/local-llamas/compare/v0.2.0...HEAD
-[0.2.0]: https://github.com/BiCU-CCRI/local-llamas/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/BiCU-CCRI/local-llamas/releases/tag/v0.1.0
--->
+[Unreleased]: https://github.com/BiCU-CCRI/hpc-ai-containers/compare/0.2.0...HEAD
+[0.2.0]: https://github.com/BiCU-CCRI/hpc-ai-containers/releases/tag/0.2.0
